@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const utilisateurSchema = new mongoose.Schema({
@@ -6,7 +7,6 @@ const utilisateurSchema = new mongoose.Schema({
     email: { type: String, required: true, unique: true },
     motDePasse: { type: String, required: true },
     telephone: { type: String },
-    actif: { type: Boolean, default: true },
 
     role: {
         type: mongoose.Schema.Types.ObjectId,
@@ -19,7 +19,7 @@ const utilisateurSchema = new mongoose.Schema({
     }
 }, {
     timestamps: true,
-    discriminatorKey: "type" // hértiage
+    discriminatorKey: "type"
 });
 
 module.exports = utilisateurSchema;

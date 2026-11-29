@@ -5,7 +5,7 @@ const roleSchema = new mongoose.Schema({
         type: String,
         required: true,
         unique: true,
-        enum: ["Etudiant", "Enseignant", "Tuteur", "Jury", "Responsable"]
+        enum: ["Etudiant", "Enseignant", "Tuteur", "Jury", "Administrateur"]
     }
 }, { timestamps: true });
 
