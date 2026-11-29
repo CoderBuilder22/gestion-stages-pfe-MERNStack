@@ -1,8 +1,7 @@
-
 import express from 'express';
-import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import cors from 'cors';
+import connectDB from './config/bd.js';
 
 dotenv.config();
 
@@ -19,14 +18,8 @@ app.get('/', (req, res) => {
     res.send('Backend is running successfully!');
 });
 
-mongoose.connect(process.env.MONGO_URI)
-    .then(() => {
-        console.log('MongoDB connected successfully!');
-
-        app.listen(PORT, () => {
-            console.log(`Server running on http://localhost:${PORT}`);
-        });
-    })
-    .catch((error) => {
-        console.error('MongoDB connection failed:', error.message);
+connectDB().then(() => {
+    app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${PORT}`);
     });
+});
