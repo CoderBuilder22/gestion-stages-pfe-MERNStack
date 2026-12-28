@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const roleSchema = new mongoose.Schema({
     nom: {
@@ -9,4 +9,4 @@ const roleSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-module.exports = roleSchema;
+export default roleSchema;

@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const sujetPFESchema = new mongoose.Schema({
     titre: { type: String, required: true },
@@ -15,4 +15,4 @@ const sujetPFESchema = new mongoose.Schema({
     enseignant: { type: mongoose.Schema.Types.ObjectId, ref: "Utilisateur" }
 }, { timestamps: true });
 
-module.exports = sujetPFESchema;
+export default sujetPFESchema;

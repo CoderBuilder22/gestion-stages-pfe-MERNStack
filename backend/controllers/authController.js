@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import { Utilisateur } from "../models/Utilisateur.js";
 
 // LOGIN
+
 const login = async (req, res) => {
   try {
     const { email, motDePasse } = req.body;
@@ -12,12 +13,13 @@ const login = async (req, res) => {
       });
     }
 
-    // retrieve related information from another collection
-    const user = await Utilisateur.findOne({ email }).populate("role", "nom");
+    const user = await Utilisateur.findOne({
+      email: email.trim().toLowerCase(),
+    }).populate("role");
 
     if (!user) {
       return res.status(401).json({
-        message: "Email ou mot de passe incorrect.",
+        message: "Utilisateur introuvable.",
       });
     }
 
@@ -25,11 +27,17 @@ const login = async (req, res) => {
 
     if (!passwordMatch) {
       return res.status(401).json({
-        message: "mot de passe incorrect.",
+        message: "Mot de passe incorrect.",
       });
     }
 
-    res.status(200).json({
+    if (!user.role) {
+      return res.status(401).json({
+        message: "Rôle utilisateur introuvable.",
+      });
+    }
+
+    return res.status(200).json({
       message: "Connexion réussie.",
       user: {
         id: user._id,
@@ -40,7 +48,7 @@ const login = async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       message: "Erreur lors de la connexion.",
       error: error.message,
     });

@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const soutenanceSchema = new mongoose.Schema({
     date: { type: Date, required: true },
@@ -16,4 +16,4 @@ const soutenanceSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-module.exports = soutenanceSchema;
+export default soutenanceSchema;

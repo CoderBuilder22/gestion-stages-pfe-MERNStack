@@ -1,4 +1,6 @@
-const mongoose = require("mongoose");
-const jurySchema = require("../schemas/jurySchema");
+import mongoose from "mongoose";
+import jurySchema from "../schemas/jurySchema.js";
 
-module.exports = mongoose.model("Jury", jurySchema);
+const Jury = mongoose.model("Jury", jurySchema);
+
+export default Jury;

@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const campagneSchema = new mongoose.Schema({
     nom: { type: String, required: true },
@@ -13,4 +13,4 @@ const campagneSchema = new mongoose.Schema({
     filiere: { type: mongoose.Schema.Types.ObjectId, ref: "Filiere" }
 }, { timestamps: true });
 
-module.exports = campagneSchema;
+export default campagneSchema;

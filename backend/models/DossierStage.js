@@ -1,4 +1,6 @@
-const mongoose = require("mongoose");
-const dossierStageSchema = require("../schemas/dossierStageSchema");
+import mongoose from "mongoose";
+import dossierStageSchema from "../schemas/dossierStageSchema.js";
 
-module.exports = mongoose.model("DossierStage", dossierStageSchema);
+const DossierStage = mongoose.model("DossierStage", dossierStageSchema);
+
+export default DossierStage;

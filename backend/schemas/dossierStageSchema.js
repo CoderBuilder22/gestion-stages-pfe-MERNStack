@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const dossierStageSchema = new mongoose.Schema({
     dateCreation: { type: Date, default: Date.now },
@@ -21,4 +21,4 @@ const dossierStageSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-module.exports = dossierStageSchema;
+export default dossierStageSchema;

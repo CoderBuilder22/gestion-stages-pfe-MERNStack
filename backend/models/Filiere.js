@@ -1,4 +1,6 @@
-const mongoose = require("mongoose");
-const filiereSchema = require("../schemas/filiereSchema");
+import mongoose from "mongoose";
+import filiereSchema from "../schemas/filiereSchema.js";
 
-module.exports = mongoose.model("Filiere", filiereSchema);
+const Filiere = mongoose.model("Filiere", filiereSchema);
+
+export default Filiere;

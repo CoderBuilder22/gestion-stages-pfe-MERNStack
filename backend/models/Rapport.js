@@ -1,4 +1,6 @@
-const mongoose = require("mongoose");
-const rapportSchema = require("../schemas/rapportSchema");
+import mongoose from "mongoose";
+import rapportSchema from "../schemas/rapportSchema.js";
 
-module.exports = mongoose.model("Rapport", rapportSchema);
+const Rapport = mongoose.model("Rapport", rapportSchema);
+
+export default Rapport;

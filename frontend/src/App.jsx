@@ -1,14 +1,73 @@
-import { useState } from 'react'
-import './App.css'
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
-function App() {
-  const [count, setCount] = useState(0)
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
-  return (
-    <>
+import Login from "./pages/Auth/Login";
+import AdminDashboard from "./pages/Admin/AdminDashboard";
+import UserManagement from "./pages/Admin/UserManagement";
 
-    </>
-  )
+import EntrepriseManagement from "./pages/Admin/EntrepriseManagement";
+import FiliereManagement from "./pages/Admin/FiliereManagement";
+import CampagneManagement from "./pages/Admin/CampagneManagement";
+import OffreStageManagement from "./pages/Admin/OffreStageManagement";
+import SujetPFEManagement from "./pages/Admin/SujetPFEManagement";
+import CandidatureManagement from "./pages/Admin/CandidatureManagement";
+import SoutenanceManagement from "./pages/Admin/SoutenanceManagement";
+
+import AdminLayout from "./components/AdminLayout";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+function HomeRedirect() {
+  const user = JSON.parse(localStorage.getItem("user") || "null");
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (user.role === "Administrateur") {
+    return <Navigate to="/admin/dashboard" replace />;
+  }
+
+  return <Navigate to="/login" replace />;
 }
 
-export default App
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomeRedirect />} />
+
+        <Route path="/login" element={<Login />} />
+
+        <Route element={<ProtectedRoute allowedRole="Administrateur" />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<Navigate to="dashboard" replace />} />
+
+            <Route path="dashboard" element={<AdminDashboard />} />
+
+            <Route path="utilisateurs" element={<UserManagement />} />
+
+            <Route path="entreprises" element={<EntrepriseManagement />} />
+
+            <Route path="filieres" element={<FiliereManagement />} />
+
+            <Route path="campagnes" element={<CampagneManagement />} />
+
+            <Route path="offres" element={<OffreStageManagement />} />
+
+            <Route path="sujets" element={<SujetPFEManagement />} />
+
+            <Route path="candidatures" element={<CandidatureManagement />} />
+
+            <Route path="soutenances" element={<SoutenanceManagement />} />
+          </Route>
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;

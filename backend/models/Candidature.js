@@ -1,4 +1,6 @@
-const mongoose = require("mongoose");
-const candidatureSchema = require("../schemas/candidatureSchema");
+import mongoose from "mongoose";
+import candidatureSchema from "../schemas/candidatureSchema.js";
 
-module.exports = mongoose.model("Candidature", candidatureSchema);
+const Candidature = mongoose.model("Candidature", candidatureSchema);
+
+export default Candidature;

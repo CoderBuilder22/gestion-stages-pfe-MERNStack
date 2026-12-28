@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const offreStageSchema = new mongoose.Schema({
     titre: { type: String, required: true },
@@ -22,4 +22,4 @@ const offreStageSchema = new mongoose.Schema({
     tuteur: { type: mongoose.Schema.Types.ObjectId, ref: "Utilisateur" }
 }, { timestamps: true });
 
-module.exports = offreStageSchema;
+export default offreStageSchema;

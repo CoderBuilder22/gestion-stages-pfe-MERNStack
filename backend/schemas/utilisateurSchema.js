@@ -1,5 +1,4 @@
-
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const utilisateurSchema = new mongoose.Schema({
     nom: { type: String, required: true },
@@ -22,4 +21,4 @@ const utilisateurSchema = new mongoose.Schema({
     discriminatorKey: "type"
 });
 
-module.exports = utilisateurSchema;
+export default utilisateurSchema;

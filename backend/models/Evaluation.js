@@ -1,4 +1,6 @@
-const mongoose = require("mongoose");
-const evaluationSchema = require("../schemas/evaluationSchema");
+import mongoose from "mongoose";
+import evaluationSchema from "../schemas/evaluationSchema.js";
 
-module.exports = mongoose.model("Evaluation", evaluationSchema);
+const Evaluation = mongoose.model("Evaluation", evaluationSchema);
+
+export default Evaluation;

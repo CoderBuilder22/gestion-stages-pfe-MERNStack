@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const jurySchema = new mongoose.Schema({
     membres: [{
@@ -16,4 +16,4 @@ const jurySchema = new mongoose.Schema({
     }]
 }, { timestamps: true });
 
-module.exports = jurySchema;
+export default jurySchema;

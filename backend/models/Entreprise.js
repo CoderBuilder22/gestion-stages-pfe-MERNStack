@@ -1,4 +1,6 @@
-const mongoose = require("mongoose");
-const entrepriseSchema = require("../schemas/entrepriseSchema");
+import mongoose from "mongoose";
+import entrepriseSchema from "../schemas/entrepriseSchema.js";
 
-module.exports = mongoose.model("Entreprise", entrepriseSchema);
+const Entreprise = mongoose.model("Entreprise", entrepriseSchema);
+
+export default Entreprise;

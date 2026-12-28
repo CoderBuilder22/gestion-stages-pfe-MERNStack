@@ -1,4 +1,6 @@
-const mongoose = require("mongoose");
-const soutenanceSchema = require("../schemas/soutenanceSchema");
+import mongoose from "mongoose";
+import soutenanceSchema from "../schemas/soutenanceSchema.js";
 
-module.exports = mongoose.model("Soutenance", soutenanceSchema);
+const Soutenance = mongoose.model("Soutenance", soutenanceSchema);
+
+export default Soutenance;

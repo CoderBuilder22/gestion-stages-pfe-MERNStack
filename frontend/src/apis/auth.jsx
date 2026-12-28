@@ -13,6 +13,5 @@ export const login = async (email, motDePasse) => {
 // LOGOUT
 export const logout = async () => {
     const response = await api.post("/auth/logout");
-
     return response.data;
 };

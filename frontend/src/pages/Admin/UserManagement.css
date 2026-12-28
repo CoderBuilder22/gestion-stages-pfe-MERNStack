@@ -1,0 +1,51 @@
+.user-management {
+  min-height: 100%;
+}
+
+.user-management .card {
+  border-radius: 10px;
+}
+
+.user-management .card-header {
+  border-bottom: 1px solid #eee;
+}
+
+.user-management .form-label {
+  font-weight: 500;
+  color: #344054;
+}
+
+.user-management .form-control,
+.user-management .form-select {
+  min-height: 42px;
+}
+
+.user-management .table th {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475467;
+  white-space: nowrap;
+}
+
+.user-management .table td {
+  font-size: 14px;
+}
+
+.user-management .table tbody tr:hover {
+  background-color: #f8faff;
+}
+
+.user-management .btn {
+  border-radius: 6px;
+}
+
+.user-management .badge {
+  font-weight: 500;
+  padding: 7px 10px;
+}
+
+@media (max-width: 768px) {
+  .user-management {
+    padding: 15px !important;
+  }
+}

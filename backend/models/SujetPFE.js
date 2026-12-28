@@ -1,4 +1,6 @@
-const mongoose = require("mongoose");
-const sujetPFESchema = require("../schemas/sujetPFESchema");
+import mongoose from "mongoose";
+import sujetPFESchema from "../schemas/sujetPFESchema.js";
 
-module.exports = mongoose.model("SujetPFE", sujetPFESchema);
+const SujetPFE = mongoose.model("SujetPFE", sujetPFESchema);
+
+export default SujetPFE;

@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const documentSchema = new mongoose.Schema({
     nom: { type: String, required: true },
@@ -17,4 +17,4 @@ const documentSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-module.exports = documentSchema;
+export default documentSchema;

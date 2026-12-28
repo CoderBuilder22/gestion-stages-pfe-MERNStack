@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const entrepriseSchema = new mongoose.Schema({
     nom: { type: String, required: true },
@@ -7,4 +7,4 @@ const entrepriseSchema = new mongoose.Schema({
     email: { type: String, required: true, unique: true }
 }, { timestamps: true });
 
-module.exports = entrepriseSchema;
+export default entrepriseSchema;

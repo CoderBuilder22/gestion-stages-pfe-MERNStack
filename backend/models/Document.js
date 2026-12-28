@@ -1,4 +1,6 @@
-const mongoose = require("mongoose");
-const documentSchema = require("../schemas/documentSchema");
+import mongoose from "mongoose";
+import documentSchema from "../schemas/documentSchema.js";
 
-module.exports = mongoose.model("Document", documentSchema);
+const Document = mongoose.model("Document", documentSchema);
+
+export default Document;

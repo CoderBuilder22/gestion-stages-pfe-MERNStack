@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const rapportSchema = new mongoose.Schema(
   {
@@ -20,4 +20,4 @@ const rapportSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-module.exports = rapportSchema;
+export default rapportSchema;

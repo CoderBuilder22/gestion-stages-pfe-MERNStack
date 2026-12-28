@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const candidatureSchema = new mongoose.Schema({
     dateCandidature: { type: Date, default: Date.now },
@@ -17,4 +17,4 @@ const candidatureSchema = new mongoose.Schema({
     sujetPFE: { type: mongoose.Schema.Types.ObjectId, ref: "SujetPFE" }
 }, { timestamps: true });
 
-module.exports = candidatureSchema;
+export default candidatureSchema;

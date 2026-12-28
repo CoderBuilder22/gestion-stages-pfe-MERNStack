@@ -1,4 +1,6 @@
-const mongoose = require("mongoose");
-const campagneSchema = require("../schemas/campagneSchema");
+import mongoose from "mongoose";
+import campagneSchema from "../schemas/campagneSchema.js";
 
-module.exports = mongoose.model("Campagne", campagneSchema);
+const Campagne = mongoose.model("Campagne", campagneSchema);
+
+export default Campagne;

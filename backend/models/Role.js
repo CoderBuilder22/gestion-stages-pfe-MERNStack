@@ -1,4 +1,6 @@
-const mongoose = require("mongoose");
-const roleSchema = require("../schemas/roleSchema");
+import mongoose from "mongoose";
+import roleSchema from "../schemas/roleSchema.js";
 
-module.exports = mongoose.model("Role", roleSchema);
+const Role = mongoose.model("Role", roleSchema);
+
+export default Role;

@@ -1,4 +1,6 @@
-const mongoose = require("mongoose");
-const offreStageSchema = require("../schemas/offreStageSchema");
+import mongoose from "mongoose";
+import offreStageSchema from "../schemas/offreStageSchema.js";
 
-module.exports = mongoose.model("OffreStage", offreStageSchema);
+const OffreStage = mongoose.model("OffreStage", offreStageSchema);
+
+export default OffreStage;
