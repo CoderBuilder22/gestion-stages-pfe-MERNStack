@@ -12,6 +12,8 @@ import offreStageRoutes from "./routes/offreStageRoute.js";
 import sujetPFERoutes from "./routes/sujetPFERoute.js";
 import candidatureRoutes from "./routes/candidatureRoute.js";
 import soutenanceRoutes from "./routes/soutenanceRoute.js";
+import dossierStageRoutes from "./routes/dossierStageRoutes.js";
+
 
 dotenv.config();
 
@@ -37,6 +39,7 @@ app.use('/api/offres', offreStageRoutes);
 app.use('/api/sujets', sujetPFERoutes);
 app.use('/api/candidatures', candidatureRoutes);
 app.use('/api/soutenances', soutenanceRoutes);
+app.use("/api/dossiers", dossierStageRoutes);
 
 // Home route
 app.get("/", (req, res) => {
