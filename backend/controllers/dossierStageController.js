@@ -11,6 +11,20 @@ const {
   entityName: "Dossier de stage",
 
   fields: ["dateCreation", "statut", "remarques", "candidature", "etudiant"],
+
+  populate: [
+    {
+      path: "etudiant",
+      select: "nom prenom email numeroInscription",
+    },
+    {
+      path: "candidature",
+      populate: {
+        path: "etudiant",
+        select: "nom prenom email numeroInscription",
+      },
+    },
+  ],
 });
 
 export {

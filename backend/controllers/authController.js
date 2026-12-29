@@ -15,7 +15,9 @@ const login = async (req, res) => {
 
     const user = await Utilisateur.findOne({
       email: email.trim().toLowerCase(),
-    }).populate("role");
+    })
+      .populate("role")
+      .populate("entreprise");
 
     if (!user) {
       return res.status(401).json({

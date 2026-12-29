@@ -12,7 +12,15 @@ const {
 
   fields: ["date", "heure", "salle", "statut", "dossierStage"],
 
-  populate: ["dossierStage"],
+  populate: [
+    {
+      path: "dossierStage",
+      populate: {
+        path: "etudiant",
+        select: "nom prenom email numeroInscription",
+      },
+    },
+  ],
 });
 
 export {
