@@ -1,10 +1,11 @@
-
 import * as entrepriseApi from "../../apis/entreprise";
 import * as filiereApi from "../../apis/filiere";
 import * as campagneApi from "../../apis/campagne";
 import * as offreApi from "../../apis/offreStage";
 import * as sujetApi from "../../apis/sujetPFE";
 import * as utilisateurApi from "../../apis/utilisateur";
+import * as dossierStageApi from "../../apis/dossierStage";
+import * as candidatureApi from "../../apis/candidature";
 
 // ENTREPRISES
 export const entrepriseConfig = {
@@ -14,33 +15,33 @@ export const entrepriseConfig = {
     {
       name: "nom",
       label: "Nom de l'entreprise",
-      required: true
+      required: true,
     },
     {
       name: "adresse",
       label: "Adresse",
-      required: true
+      required: true,
     },
     {
       name: "secteur",
-      label: "Secteur d'activité"
+      label: "Secteur d'activité",
     },
     {
       name: "email",
       label: "Adresse email",
       type: "email",
-      required: true
-    }
+      required: true,
+    },
   ],
 
   columns: [
     { name: "nom", label: "Entreprise" },
     { name: "adresse", label: "Adresse" },
     { name: "secteur", label: "Secteur" },
-    { name: "email", label: "Email" }
+    { name: "email", label: "Email" },
   ],
 
-  searchFields: ["nom", "adresse", "secteur", "email"]
+  searchFields: ["nom", "adresse", "secteur", "email"],
 };
 
 // FILIÈRES
@@ -51,22 +52,22 @@ export const filiereConfig = {
     {
       name: "nom",
       label: "Nom de la filière",
-      required: true
+      required: true,
     },
     {
       name: "description",
       label: "Description",
       type: "textarea",
-      fullWidth: true
-    }
+      fullWidth: true,
+    },
   ],
 
   columns: [
     { name: "nom", label: "Filière" },
-    { name: "description", label: "Description" }
+    { name: "description", label: "Description" },
   ],
 
-  searchFields: ["nom", "description"]
+  searchFields: ["nom", "description"],
 };
 
 // CAMPAGNES
@@ -77,19 +78,19 @@ export const campagneConfig = {
     {
       name: "nom",
       label: "Nom de la campagne",
-      required: true
+      required: true,
     },
     {
       name: "dateDebut",
       label: "Date de début",
       type: "date",
-      required: true
+      required: true,
     },
     {
       name: "dateFin",
       label: "Date de fin",
       type: "date",
-      required: true
+      required: true,
     },
     {
       name: "statut",
@@ -98,23 +99,23 @@ export const campagneConfig = {
       options: [
         { value: "Planifiee", label: "Planifiée" },
         { value: "En cours", label: "En cours" },
-        { value: "Terminee", label: "Terminée" }
-      ]
+        { value: "Terminee", label: "Terminée" },
+      ],
     },
     {
       name: "entreprise",
       label: "Entreprise",
       type: "relation",
       optionsApi: entrepriseApi.getEntreprises,
-      optionLabel: "nom"
+      optionLabel: "nom",
     },
     {
       name: "filiere",
       label: "Filière",
       type: "relation",
       optionsApi: filiereApi.getFilieres,
-      optionLabel: "nom"
-    }
+      optionLabel: "nom",
+    },
   ],
 
   columns: [
@@ -123,10 +124,10 @@ export const campagneConfig = {
     { name: "dateFin", label: "Date fin", type: "date" },
     { name: "statut", label: "Statut" },
     { name: "entreprise", label: "Entreprise" },
-    { name: "filiere", label: "Filière" }
+    { name: "filiere", label: "Filière" },
   ],
 
-  searchFields: ["nom", "statut"]
+  searchFields: ["nom", "statut"],
 };
 
 // OFFRES DE STAGE
@@ -137,30 +138,30 @@ export const offreConfig = {
     {
       name: "titre",
       label: "Titre",
-      required: true
+      required: true,
     },
     {
       name: "description",
       label: "Description",
       type: "textarea",
-      fullWidth: true
+      fullWidth: true,
     },
     {
       name: "specialite",
-      label: "Spécialité"
+      label: "Spécialité",
     },
     {
       name: "duree",
-      label: "Durée"
+      label: "Durée",
     },
     {
       name: "lieu",
-      label: "Lieu"
+      label: "Lieu",
     },
     {
       name: "datePublication",
       label: "Date de publication",
-      type: "date"
+      type: "date",
     },
     {
       name: "statut",
@@ -169,8 +170,8 @@ export const offreConfig = {
       options: [
         { value: "Brouillon", label: "Brouillon" },
         { value: "Publiee", label: "Publiée" },
-        { value: "Fermee", label: "Fermée" }
-      ]
+        { value: "Fermee", label: "Fermée" },
+      ],
     },
     {
       name: "entreprise",
@@ -178,29 +179,29 @@ export const offreConfig = {
       type: "relation",
       optionsApi: entrepriseApi.getEntreprises,
       optionLabel: "nom",
-      required: true
+      required: true,
     },
     {
       name: "campagne",
       label: "Campagne",
       type: "relation",
       optionsApi: campagneApi.getCampagnes,
-      optionLabel: "nom"
+      optionLabel: "nom",
     },
     {
       name: "filiere",
       label: "Filière",
       type: "relation",
       optionsApi: filiereApi.getFilieres,
-      optionLabel: "nom"
+      optionLabel: "nom",
     },
     {
       name: "tuteur",
       label: "Tuteur",
       type: "relation",
       optionsApi: () => utilisateurApi.getUsers("Tuteur"),
-      optionLabel: (user) => `${user.nom} ${user.prenom}`
-    }
+      optionLabel: (user) => `${user.nom} ${user.prenom}`,
+    },
   ],
 
   columns: [
@@ -209,10 +210,10 @@ export const offreConfig = {
     { name: "specialite", label: "Spécialité" },
     { name: "duree", label: "Durée" },
     { name: "lieu", label: "Lieu" },
-    { name: "statut", label: "Statut" }
+    { name: "statut", label: "Statut" },
   ],
 
-  searchFields: ["titre", "specialite", "lieu", "statut"]
+  searchFields: ["titre", "specialite", "lieu", "statut"],
 };
 
 // SUJETS PFE
@@ -223,20 +224,20 @@ export const sujetConfig = {
     {
       name: "titre",
       label: "Titre du sujet",
-      required: true
+      required: true,
     },
     {
       name: "description",
       label: "Description",
       type: "textarea",
-      fullWidth: true
+      fullWidth: true,
     },
     {
       name: "competences",
       label: "Compétences",
       type: "array",
       placeholder: "React, Node.js, MongoDB",
-      help: "Séparer les compétences par des virgules."
+      help: "Séparer les compétences par des virgules.",
     },
     {
       name: "statut",
@@ -246,37 +247,37 @@ export const sujetConfig = {
         { value: "Disponible", label: "Disponible" },
         { value: "Propose", label: "Proposé" },
         { value: "Attribue", label: "Attribué" },
-        { value: "Archive", label: "Archivé" }
-      ]
+        { value: "Archive", label: "Archivé" },
+      ],
     },
     {
       name: "entreprise",
       label: "Entreprise",
       type: "relation",
       optionsApi: entrepriseApi.getEntreprises,
-      optionLabel: "nom"
+      optionLabel: "nom",
     },
     {
       name: "campagne",
       label: "Campagne",
       type: "relation",
       optionsApi: campagneApi.getCampagnes,
-      optionLabel: "nom"
+      optionLabel: "nom",
     },
     {
       name: "filiere",
       label: "Filière",
       type: "relation",
       optionsApi: filiereApi.getFilieres,
-      optionLabel: "nom"
+      optionLabel: "nom",
     },
     {
       name: "enseignant",
       label: "Enseignant",
       type: "relation",
       optionsApi: () => utilisateurApi.getUsers("Enseignant"),
-      optionLabel: (user) => `${user.nom} ${user.prenom}`
-    }
+      optionLabel: (user) => `${user.nom} ${user.prenom}`,
+    },
   ],
 
   columns: [
@@ -285,10 +286,10 @@ export const sujetConfig = {
     { name: "statut", label: "Statut" },
     { name: "entreprise", label: "Entreprise" },
     { name: "filiere", label: "Filière" },
-    { name: "enseignant", label: "Enseignant" }
+    { name: "enseignant", label: "Enseignant" },
   ],
 
-  searchFields: ["titre", "competences", "statut"]
+  searchFields: ["titre", "competences", "statut"],
 };
 
 // CANDIDATURES
@@ -299,7 +300,7 @@ export const candidatureConfig = {
     {
       name: "dateCandidature",
       label: "Date de candidature",
-      type: "date"
+      type: "date",
     },
     {
       name: "statut",
@@ -308,14 +309,14 @@ export const candidatureConfig = {
       options: [
         { value: "En attente", label: "En attente" },
         { value: "Acceptee", label: "Acceptée" },
-        { value: "Refusee", label: "Refusée" }
-      ]
+        { value: "Refusee", label: "Refusée" },
+      ],
     },
     {
       name: "decision",
       label: "Décision",
       type: "textarea",
-      fullWidth: true
+      fullWidth: true,
     },
     {
       name: "etudiant",
@@ -324,22 +325,22 @@ export const candidatureConfig = {
       optionsApi: () => utilisateurApi.getUsers("Etudiant"),
       optionLabel: (user) =>
         `${user.nom} ${user.prenom} (${user.numeroInscription || user.email})`,
-      required: true
+      required: true,
     },
     {
       name: "offreStage",
       label: "Offre de stage",
       type: "relation",
       optionsApi: offreApi.getOffres,
-      optionLabel: "titre"
+      optionLabel: "titre",
     },
     {
       name: "sujetPFE",
       label: "Sujet PFE",
       type: "relation",
       optionsApi: sujetApi.getSujets,
-      optionLabel: "titre"
-    }
+      optionLabel: "titre",
+    },
   ],
 
   columns: [
@@ -347,12 +348,81 @@ export const candidatureConfig = {
     { name: "offreStage", label: "Offre de stage" },
     { name: "sujetPFE", label: "Sujet PFE" },
     { name: "dateCandidature", label: "Date", type: "date" },
-    { name: "statut", label: "Statut" }
+    { name: "statut", label: "Statut" },
   ],
 
-  searchFields: ["statut", "decision"]
+  searchFields: ["statut", "decision"],
 };
 
+// DOSSIERS DE STAGE
+export const dossierStageConfig = {
+  title: "Gestion des dossiers de stage",
+
+  fields: [
+    {
+      name: "statut",
+      label: "Statut",
+      type: "select",
+      options: [
+        { value: "En cours", label: "En cours" },
+        { value: "Valide", label: "Validé" },
+        { value: "Refuse", label: "Refusé" },
+      ],
+    },
+    {
+      name: "remarques",
+      label: "Remarques",
+      type: "textarea",
+      fullWidth: true,
+    },
+    {
+      name: "candidature",
+      label: "Candidature",
+      type: "relation",
+      optionsApi: candidatureApi.getCandidatures,
+      optionLabel: (candidature) =>
+        `${candidature.etudiant?.nom || ""} ${candidature.etudiant?.prenom || ""} - ${candidature._id}`,
+      required: true,
+    },
+    {
+      name: "etudiant",
+      label: "Étudiant",
+      type: "relation",
+      optionsApi: () => utilisateurApi.getUsers("Etudiant"),
+      optionLabel: (user) =>
+        `${user.nom} ${user.prenom} (${user.numeroInscription || user.email})`,
+      required: true,
+    },
+  ],
+
+  columns: [
+    {
+      name: "etudiant",
+      label: "Étudiant",
+    },
+    {
+      name: "candidature",
+      label: "Candidature",
+    },
+    {
+      name: "dateCreation",
+      label: "Date de création",
+      type: "date",
+    },
+    {
+      name: "statut",
+      label: "Statut",
+    },
+    {
+      name: "remarques",
+      label: "Remarques",
+    },
+  ],
+
+  searchFields: ["statut", "remarques"],
+};
+
+// SOUTENANCES
 // SOUTENANCES
 export const soutenanceConfig = {
   title: "Gestion des soutenances",
@@ -362,18 +432,18 @@ export const soutenanceConfig = {
       name: "date",
       label: "Date",
       type: "date",
-      required: true
+      required: true,
     },
     {
       name: "heure",
       label: "Heure",
       type: "time",
-      required: true
+      required: true,
     },
     {
       name: "salle",
       label: "Salle",
-      required: true
+      required: true,
     },
     {
       name: "statut",
@@ -382,17 +452,26 @@ export const soutenanceConfig = {
       options: [
         { value: "Planifiee", label: "Planifiée" },
         { value: "Effectuee", label: "Effectuée" },
-        { value: "Annulee", label: "Annulée" }
-      ]
-    }
+        { value: "Annulee", label: "Annulée" },
+      ],
+    },
+    {
+      name: "dossierStage",
+      label: "Dossier de stage",
+      type: "relation",
+      optionsApi: dossierStageApi.getDossiers,
+      optionLabel: (dossier) => `Dossier ${dossier._id} - ${dossier.statut}`,
+      required: true,
+    },
   ],
 
   columns: [
     { name: "date", label: "Date", type: "date" },
     { name: "heure", label: "Heure" },
     { name: "salle", label: "Salle" },
-    { name: "statut", label: "Statut" }
+    { name: "statut", label: "Statut" },
+    { name: "dossierStage", label: "Dossier de stage" },
   ],
 
-  searchFields: ["salle", "statut", "heure"]
+  searchFields: ["salle", "statut", "heure"],
 };

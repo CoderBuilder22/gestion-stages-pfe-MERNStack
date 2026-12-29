@@ -59,6 +59,11 @@ function AdminLayout() {
       icon: "bi-file-earmark-text",
     },
     {
+      title: "Dossiers de stage",
+      path: "/admin/dossiers",
+      icon: "bi-folder2-open",
+    },
+    {
       title: "Soutenances",
       path: "/admin/soutenances",
       icon: "bi-mortarboard",

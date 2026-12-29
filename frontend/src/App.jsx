@@ -14,6 +14,7 @@ import OffreStageManagement from "./pages/Admin/OffreStageManagement";
 import SujetPFEManagement from "./pages/Admin/SujetPFEManagement";
 import CandidatureManagement from "./pages/Admin/CandidatureManagement";
 import SoutenanceManagement from "./pages/Admin/SoutenanceManagement";
+import DossierStageManagement from "./pages/Admin/DossierStageManagement";
 
 import AdminLayout from "./components/AdminLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -61,6 +62,8 @@ function App() {
             <Route path="candidatures" element={<CandidatureManagement />} />
 
             <Route path="soutenances" element={<SoutenanceManagement />} />
+
+            <Route path="dossiers" element={<DossierStageManagement />} />
           </Route>
         </Route>
 
