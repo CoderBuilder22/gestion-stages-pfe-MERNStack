@@ -380,8 +380,13 @@ export const dossierStageConfig = {
       label: "Candidature",
       type: "relation",
       optionsApi: candidatureApi.getCandidatures,
-      optionLabel: (candidature) =>
-        `${candidature.etudiant?.nom || ""} ${candidature.etudiant?.prenom || ""} - ${candidature._id}`,
+      optionLabel: (candidature) => {
+        const etudiant = candidature.etudiant;
+
+        return etudiant
+          ? `${etudiant.prenom} ${etudiant.nom}`
+          : `Candidature ${candidature._id}`;
+      },
       required: true,
     },
     {
@@ -389,8 +394,7 @@ export const dossierStageConfig = {
       label: "Étudiant",
       type: "relation",
       optionsApi: () => utilisateurApi.getUsers("Etudiant"),
-      optionLabel: (user) =>
-        `${user.nom} ${user.prenom} (${user.numeroInscription || user.email})`,
+      optionLabel: (user) => `${user.prenom} ${user.nom}`,
       required: true,
     },
   ],
@@ -399,10 +403,17 @@ export const dossierStageConfig = {
     {
       name: "etudiant",
       label: "Étudiant",
+      render: (etudiant) =>
+        etudiant ? `${etudiant.prenom} ${etudiant.nom}` : "-",
     },
     {
       name: "candidature",
       label: "Candidature",
+      render: (candidature) => {
+        const etudiant = candidature?.etudiant;
+
+        return etudiant ? `${etudiant.prenom} ${etudiant.nom}` : "-";
+      },
     },
     {
       name: "dateCreation",
@@ -422,7 +433,6 @@ export const dossierStageConfig = {
   searchFields: ["statut", "remarques"],
 };
 
-// SOUTENANCES
 // SOUTENANCES
 export const soutenanceConfig = {
   title: "Gestion des soutenances",
@@ -460,7 +470,13 @@ export const soutenanceConfig = {
       label: "Dossier de stage",
       type: "relation",
       optionsApi: dossierStageApi.getDossiers,
-      optionLabel: (dossier) => `Dossier ${dossier._id} - ${dossier.statut}`,
+      optionLabel: (dossier) => {
+        const etudiant = dossier.etudiant;
+
+        return etudiant
+          ? `Dossier de stage de ${etudiant.prenom} ${etudiant.nom}`
+          : `Dossier ${dossier._id}`;
+      },
       required: true,
     },
   ],

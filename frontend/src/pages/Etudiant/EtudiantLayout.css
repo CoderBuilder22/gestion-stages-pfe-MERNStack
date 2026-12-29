@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+}
+
+.etudiant-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+.etudiant-sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: #172b4d;
+  color: white;
+  flex-shrink: 0;
+}
+
+.etudiant-brand {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 25px;
+  font-size: 21px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.etudiant-brand i {
+  color: #55a6ff;
+  font-size: 25px;
+}
+
+.etudiant-section {
+  padding: 25px 20px 10px;
+  color: #9baec8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.etudiant-menu {
+  display: flex;
+  flex-direction: column;
+  padding: 0 12px;
+}
+
+.etudiant-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  margin-bottom: 5px;
+  color: #d3dceb;
+  text-decoration: none;
+  border-radius: 7px;
+  transition: 0.2s;
+}
+
+.etudiant-link:hover,
+.etudiant-link.active {
+  background: #0d6efd;
+  color: white;
+}
+
+.etudiant-link i {
+  font-size: 18px;
+}
+
+.etudiant-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.etudiant-navbar {
+  height: 75px;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.etudiant-navbar h5 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.etudiant-user {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.etudiant-user-info {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.etudiant-user-info small {
+  color: #888;
+}
+
+.etudiant-logout {
+  border: 1px solid #dc3545;
+  background: white;
+  color: #dc3545;
+  padding: 8px 13px;
+  border-radius: 6px;
+}
+
+.etudiant-logout:hover {
+  background: #dc3545;
+  color: white;
+}
+
+.etudiant-content {
+  padding: 30px;
+}
+
+@media (max-width: 768px) {
+  .etudiant-sidebar {
+    width: 70px;
+  }
+
+  .etudiant-brand {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .etudiant-brand span,
+  .etudiant-section,
+  .etudiant-link span {
+    display: none;
+  }
+
+  .etudiant-link {
+    justify-content: center;
+    padding: 15px 5px;
+  }
+
+  .etudiant-navbar {
+    padding: 0 12px;
+  }
+
+  .etudiant-user {
+    gap: 10px;
+  }
+
+  .etudiant-user-info {
+    display: none;
+  }
+
+  .etudiant-content {
+    padding: 15px;
+  }
+}

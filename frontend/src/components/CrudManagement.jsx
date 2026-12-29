@@ -8,6 +8,8 @@ function getList(response) {
   if (Array.isArray(result?.users)) return result.users;
   if (Array.isArray(result?.entreprises)) return result.entreprises;
   if (Array.isArray(result?.filieres)) return result.filieres;
+  if (Array.isArray(result?.dossiers)) return result.dossiers;
+  if (Array.isArray(result?.candidatures)) return result.candidatures;
 
   return [];
 }
@@ -16,6 +18,7 @@ function getId(value) {
   if (value && typeof value === "object") {
     return value._id || "";
   }
+
   return value || "";
 }
 
@@ -25,16 +28,38 @@ function getOptionLabel(option, labelKey) {
   }
 
   return (
-    option[labelKey] ||
-    option.nom ||
-    option.titre ||
-    option.email ||
-    option.numeroInscription ||
-    option._id
+    option?.[labelKey] ||
+    option?.nom ||
+    option?.titre ||
+    option?.email ||
+    option?.numeroInscription ||
+    option?._id ||
+    "-"
   );
 }
 
-function CrudManagement({ title, api, fields, columns, searchFields = [] }) {
+function getSearchableText(value) {
+  if (value === null || value === undefined) return "";
+
+  if (Array.isArray(value)) {
+    return value.map(getSearchableText).join(" ");
+  }
+
+  if (typeof value === "object") {
+    return Object.values(value).map(getSearchableText).join(" ");
+  }
+
+  return String(value);
+}
+
+function CrudManagement({
+  title,
+  api,
+  fields,
+  columns,
+  searchFields = [],
+  renderExpandedContent,
+}) {
   const [items, setItems] = useState([]);
   const [formData, setFormData] = useState({});
   const [relationOptions, setRelationOptions] = useState({});
@@ -46,6 +71,7 @@ function CrudManagement({ title, api, fields, columns, searchFields = [] }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [expandedId, setExpandedId] = useState(null);
 
   const loadData = async () => {
     try {
@@ -53,7 +79,6 @@ function CrudManagement({ title, api, fields, columns, searchFields = [] }) {
 
       const response = await api.getAll();
       setItems(getList(response));
-
       setError("");
     } catch (err) {
       setError(err.response?.data?.message || "Erreur lors du chargement.");
@@ -75,7 +100,6 @@ function CrudManagement({ title, api, fields, columns, searchFields = [] }) {
       const results = await Promise.all(
         relationFields.map(async (field) => {
           const response = await field.optionsApi();
-
           return [field.name, getList(response)];
         }),
       );
@@ -202,6 +226,11 @@ function CrudManagement({ title, api, fields, columns, searchFields = [] }) {
 
     try {
       await api.remove(id);
+
+      if (expandedId === id) {
+        setExpandedId(null);
+      }
+
       setSuccess("Suppression effectuée avec succès.");
       await loadData();
     } catch (err) {
@@ -210,16 +239,13 @@ function CrudManagement({ title, api, fields, columns, searchFields = [] }) {
   };
 
   const filteredItems = useMemo(() => {
-    const query = search.toLowerCase();
+    const query = search.trim().toLowerCase();
+
+    if (!query) return items;
 
     return items.filter((item) =>
       searchFields.some((field) => {
-        const value = item[field];
-        const text =
-          typeof value === "object" && value !== null
-            ? Object.values(value).join(" ")
-            : String(value ?? "");
-
+        const text = getSearchableText(item[field]);
         return text.toLowerCase().includes(query);
       }),
     );
@@ -230,6 +256,10 @@ function CrudManagement({ title, api, fields, columns, searchFields = [] }) {
 
     if (value === null || value === undefined || value === "") {
       return "-";
+    }
+
+    if (column.render) {
+      return column.render(value, item);
     }
 
     if (column.type === "date") {
@@ -452,6 +482,7 @@ function CrudManagement({ title, api, fields, columns, searchFields = [] }) {
                     {columns.map((column) => (
                       <th key={column.name}>{column.label}</th>
                     ))}
+                    {renderExpandedContent && <th>Documents</th>}
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -460,7 +491,9 @@ function CrudManagement({ title, api, fields, columns, searchFields = [] }) {
                   {filteredItems.length === 0 ? (
                     <tr>
                       <td
-                        colSpan={columns.length + 1}
+                        colSpan={
+                          columns.length + 1 + (renderExpandedContent ? 1 : 0)
+                        }
                         className="text-center py-4"
                       >
                         Aucun résultat trouvé.
@@ -468,33 +501,69 @@ function CrudManagement({ title, api, fields, columns, searchFields = [] }) {
                     </tr>
                   ) : (
                     filteredItems.map((item) => (
-                      <tr key={item._id}>
-                        {columns.map((column) => (
-                          <td key={column.name}>
-                            {displayValue(item, column)}
+                      <>
+                        <tr key={item._id}>
+                          {columns.map((column) => (
+                            <td key={column.name}>
+                              {displayValue(item, column)}
+                            </td>
+                          ))}
+
+                          {renderExpandedContent && (
+                            <td>
+                              <button
+                                type="button"
+                                className={`btn btn-sm ${
+                                  expandedId === item._id
+                                    ? "btn-primary"
+                                    : "btn-outline-primary"
+                                }`}
+                                onClick={() =>
+                                  setExpandedId(
+                                    expandedId === item._id ? null : item._id,
+                                  )
+                                }
+                              >
+                                <i className="bi bi-folder2-open me-1"></i>
+                                {expandedId === item._id
+                                  ? "Fermer"
+                                  : "Documents"}
+                              </button>
+                            </td>
+                          )}
+
+                          <td>
+                            <div className="d-flex gap-2">
+                              <button
+                                className="btn btn-sm btn-outline-primary"
+                                title="Modifier"
+                                onClick={() => handleEdit(item)}
+                              >
+                                <i className="bi bi-pencil"></i>
+                              </button>
+
+                              <button
+                                className="btn btn-sm btn-outline-danger"
+                                title="Supprimer"
+                                onClick={() => handleDelete(item._id)}
+                              >
+                                <i className="bi bi-trash"></i>
+                              </button>
+                            </div>
                           </td>
-                        ))}
+                        </tr>
 
-                        <td>
-                          <div className="d-flex gap-2">
-                            <button
-                              className="btn btn-sm btn-outline-primary"
-                              title="Modifier"
-                              onClick={() => handleEdit(item)}
+                        {renderExpandedContent && expandedId === item._id && (
+                          <tr key={`${item._id}-expanded`}>
+                            <td
+                              colSpan={columns.length + 2}
+                              className="bg-light p-3"
                             >
-                              <i className="bi bi-pencil"></i>
-                            </button>
-
-                            <button
-                              className="btn btn-sm btn-outline-danger"
-                              title="Supprimer"
-                              onClick={() => handleDelete(item._id)}
-                            >
-                              <i className="bi bi-trash"></i>
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
+                              {renderExpandedContent(item)}
+                            </td>
+                          </tr>
+                        )}
+                      </>
                     ))
                   )}
                 </tbody>

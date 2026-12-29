@@ -1,0 +1,169 @@
+* {
+  box-sizing: border-box;
+}
+
+.enseignant-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+/* SIDEBAR */
+
+.enseignant-sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: #172b4d;
+  color: white;
+  flex-shrink: 0;
+}
+
+.enseignant-sidebar-brand {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 25px;
+  font-size: 21px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.enseignant-sidebar-brand i {
+  color: #55a6ff;
+  font-size: 25px;
+}
+
+.enseignant-sidebar-section {
+  padding: 25px 20px 10px;
+  color: #9baec8;
+}
+
+.enseignant-sidebar-section small {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.enseignant-sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  padding: 0 12px;
+}
+
+.enseignant-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  margin-bottom: 5px;
+  color: #d3dceb;
+  text-decoration: none;
+  border-radius: 7px;
+  transition: 0.2s;
+}
+
+.enseignant-sidebar-link:hover,
+.enseignant-sidebar-link.active {
+  background: #0d6efd;
+  color: white;
+}
+
+.enseignant-sidebar-link i {
+  font-size: 18px;
+}
+
+/* MAIN */
+
+.enseignant-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.enseignant-navbar {
+  height: 75px;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.enseignant-navbar h5 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.enseignant-navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.enseignant-user-info {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.enseignant-user-info small {
+  color: #888;
+}
+
+.enseignant-logout-button {
+  border: 1px solid #dc3545;
+  background: white;
+  color: #dc3545;
+  padding: 8px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.enseignant-logout-button:hover {
+  background: #dc3545;
+  color: white;
+}
+
+.enseignant-content {
+  padding: 30px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .enseignant-sidebar {
+    width: 70px;
+  }
+
+  .enseignant-sidebar-brand {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .enseignant-sidebar-brand span,
+  .enseignant-sidebar-section,
+  .enseignant-sidebar-link span {
+    display: none;
+  }
+
+  .enseignant-sidebar-link {
+    justify-content: center;
+    padding: 15px 5px;
+  }
+
+  .enseignant-navbar {
+    padding: 0 12px;
+  }
+
+  .enseignant-navbar-user {
+    gap: 10px;
+  }
+
+  .enseignant-user-info {
+    display: none;
+  }
+
+  .enseignant-content {
+    padding: 15px;
+  }
+}

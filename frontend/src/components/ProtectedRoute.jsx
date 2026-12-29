@@ -1,18 +1,23 @@
-
 import { Navigate, Outlet } from "react-router-dom";
 
 function ProtectedRoute({ allowedRole }) {
-    const user = JSON.parse(localStorage.getItem("user") || "null");
+  let user = null;
 
-    if (!user) {
-        return <Navigate to="/login" replace />;
-    }
+  try {
+    user = JSON.parse(localStorage.getItem("user") || "null");
+  } catch {
+    localStorage.removeItem("user");
+  }
 
-    if (allowedRole && user.role !== allowedRole) {
-        return <Navigate to="/login" replace />;
-    }
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
 
-    return <Outlet />;
+  if (allowedRole && user.role !== allowedRole) {
+    return <Navigate to="/" replace />;
+  }
+
+  return <Outlet />;
 }
 
 export default ProtectedRoute;
