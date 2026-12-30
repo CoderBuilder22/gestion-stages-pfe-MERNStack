@@ -6,6 +6,7 @@ import * as sujetApi from "../../apis/sujetPFE";
 import * as utilisateurApi from "../../apis/utilisateur";
 import * as dossierStageApi from "../../apis/dossierStage";
 import * as candidatureApi from "../../apis/candidature";
+import * as soutenanceApi from "../../apis/soutenance";
 
 // ENTREPRISES
 export const entrepriseConfig = {
@@ -434,6 +435,7 @@ export const dossierStageConfig = {
 };
 
 // SOUTENANCES
+
 export const soutenanceConfig = {
   title: "Gestion des soutenances",
 
@@ -470,23 +472,80 @@ export const soutenanceConfig = {
       label: "Dossier de stage",
       type: "relation",
       optionsApi: dossierStageApi.getDossiers,
+
       optionLabel: (dossier) => {
         const etudiant = dossier.etudiant;
 
         return etudiant
-          ? `Dossier de stage de ${etudiant.prenom} ${etudiant.nom}`
+          ? `Dossier de ${etudiant.prenom} ${etudiant.nom}`
           : `Dossier ${dossier._id}`;
       },
+
       required: true,
+    },
+    {
+      name: "participants",
+      label: "Participants (Jury, Enseignant, Tuteur)",
+      type: "relation-multiple",
+
+      optionsApi: async () => {
+        const [jurys, enseignants, tuteurs] = await Promise.all([
+          utilisateurApi.getUsers("Jury"),
+          utilisateurApi.getUsers("Enseignant"),
+          utilisateurApi.getUsers("Tuteur"),
+        ]);
+
+        const getUsersList = (response) => {
+          const data = response?.data ?? response;
+          return Array.isArray(data) ? data : data?.data || data?.users || [];
+        };
+
+        return [
+          ...getUsersList(jurys),
+          ...getUsersList(enseignants),
+          ...getUsersList(tuteurs),
+        ];
+      },
+
+      optionLabel: (user) => `${user.nom} ${user.prenom} (${user.type})`,
     },
   ],
 
   columns: [
-    { name: "date", label: "Date", type: "date" },
-    { name: "heure", label: "Heure" },
-    { name: "salle", label: "Salle" },
-    { name: "statut", label: "Statut" },
-    { name: "dossierStage", label: "Dossier de stage" },
+    {
+      name: "date",
+      label: "Date",
+      type: "date",
+    },
+    {
+      name: "heure",
+      label: "Heure",
+    },
+    {
+      name: "salle",
+      label: "Salle",
+    },
+    {
+      name: "statut",
+      label: "Statut",
+    },
+    {
+      name: "dossierStage",
+      label: "Dossier de stage",
+    },
+    {
+      name: "participants",
+      label: "Participants",
+      render: (participants) => {
+        if (!Array.isArray(participants) || !participants.length) {
+          return "Aucun participant";
+        }
+
+        return participants
+          .map((user) => `${user.prenom} ${user.nom} (${user.type})`)
+          .join(", ");
+      },
+    },
   ],
 
   searchFields: ["salle", "statut", "heure"],

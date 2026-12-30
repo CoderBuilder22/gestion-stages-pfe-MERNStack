@@ -1,0 +1,171 @@
+.enseignant-documents-page {
+  padding: 10px;
+}
+
+.enseignant-documents-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.enseignant-documents-header h2 {
+  color: #1e293b;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.enseignant-documents-header p {
+  color: #64748b;
+  margin: 0;
+}
+
+.enseignant-documents-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.document-stat {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.document-stat > i {
+  font-size: 28px;
+  color: #2563eb;
+}
+
+.document-stat h3 {
+  font-weight: 700;
+  margin: 0;
+  color: #1e293b;
+}
+
+.document-stat span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.enseignant-documents-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.documents-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.documents-card-header h5 {
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.documents-card-header input {
+  max-width: 350px;
+}
+
+.enseignant-documents-card thead th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  padding: 14px;
+  white-space: nowrap;
+}
+
+.enseignant-documents-card tbody td {
+  padding: 14px;
+  font-size: 13px;
+}
+
+.document-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.document-validated {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.document-refused {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.document-pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.document-status-control {
+  display: flex;
+  gap: 7px;
+  min-width: 160px;
+}
+
+.document-status-control select {
+  min-width: 110px;
+}
+
+.documents-empty {
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.documents-empty i {
+  font-size: 45px;
+  color: #94a3b8;
+}
+
+.documents-empty h5 {
+  margin-top: 15px;
+  color: #334155;
+}
+
+.documents-empty p {
+  color: #64748b;
+}
+
+@media (max-width: 992px) {
+  .enseignant-documents-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .enseignant-documents-header,
+  .documents-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .documents-card-header input {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .enseignant-documents-stats {
+    grid-template-columns: 1fr;
+  }
+}

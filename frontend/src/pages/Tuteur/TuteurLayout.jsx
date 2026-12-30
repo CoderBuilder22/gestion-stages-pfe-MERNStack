@@ -34,6 +34,11 @@ function TuteurLayout() {
       path: "/tuteur/candidatures",
       icon: "bi-file-earmark-text",
     },
+    {
+      title: "Documents des étudiants",
+      path: "/tuteur/documents",
+      icon: "bi-folder2-open",
+    },
   ];
 
   return (

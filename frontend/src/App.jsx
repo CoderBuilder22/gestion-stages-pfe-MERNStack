@@ -22,6 +22,7 @@ import TuteurLayout from "./pages/Tuteur/TuteurLayout";
 import TuteurDashboard from "./pages/Tuteur/TuteurDashboard";
 import TuteurOffres from "./pages/Tuteur/TuteurOffres";
 import TuteurCandidatures from "./pages/Tuteur/TuteurCandidatures";
+import TuteurDocuments from "./pages/Tuteur/TuteurDocuments";
 
 // ETUDIANT
 import EtudiantLayout from "./pages/Etudiant/EtudiantLayout";
@@ -37,6 +38,8 @@ import EnseignantLayout from "./pages/Enseignant/EnseignantLayout";
 import EnseignantDashboard from "./pages/Enseignant/EnseignantDashboard";
 import EnseignantListeEtudiants from "./pages/Enseignant/EnseignantListeEtudiants";
 import EnseignantDemandesEncadrement from "./pages/Enseignant/EnseignantDemandesEncadrement";
+import EnseignantSujetsPFE from "./pages/Enseignant/EnseignantSujetsPFE";
+import EnseignantDocuments from "./pages/Enseignant/EnseignantDocuments";
 
 // COMPONENTS
 import AdminLayout from "./components/AdminLayout";
@@ -121,6 +124,7 @@ function App() {
             <Route path="dashboard" element={<TuteurDashboard />} />
             <Route path="offres" element={<TuteurOffres />} />
             <Route path="candidatures" element={<TuteurCandidatures />} />
+            <Route path="documents" element={<TuteurDocuments />} />
           </Route>
         </Route>
 
@@ -153,6 +157,10 @@ function App() {
               path="demandes"
               element={<EnseignantDemandesEncadrement />}
             />
+
+            <Route path="sujets" element={<EnseignantSujetsPFE />} />
+
+            <Route path="documents" element={<EnseignantDocuments />} />
           </Route>
         </Route>
 

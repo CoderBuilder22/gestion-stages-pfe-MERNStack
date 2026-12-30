@@ -28,14 +28,7 @@ const initialForm = {
   entreprise: "",
 };
 
-const roles = [
-  "Tous",
-  "Etudiant",
-  "Enseignant",
-  "Tuteur",
-  "Jury",
-  "Administrateur",
-];
+const roles = ["Tous", "Etudiant", "Enseignant", "Tuteur"];
 
 function getList(response) {
   const result = response?.data ?? response;
@@ -75,7 +68,15 @@ function UserManagement() {
         selectedRole === "Tous" ? "" : selectedRole,
       );
 
-      setUsers(response.users || response.data?.users || []);
+      const allUsers = getList(response);
+
+      // Hide administrator accounts.
+      const visibleUsers = allUsers.filter((user) => {
+        const role = user.type || user.role?.nom || "";
+        return role.toLowerCase() !== "administrateur";
+      });
+
+      setUsers(visibleUsers);
       setError("");
     } catch (err) {
       setError(
@@ -189,9 +190,7 @@ function UserManagement() {
       }
 
       if (editingId) {
-        // Le backend actuel ne permet pas de modifier le rôle.
         delete userData.role;
-
         await updateUser(editingId, userData);
       } else {
         await createUser(userData);
@@ -230,8 +229,8 @@ function UserManagement() {
       setSuccess("");
 
       await deleteUser(id);
-
       await fetchUsers();
+
       setSuccess("Utilisateur supprimé avec succès.");
     } catch (err) {
       setError(err.response?.data?.message || "Erreur lors de la suppression.");
@@ -239,7 +238,7 @@ function UserManagement() {
   };
 
   const filteredUsers = users.filter((user) => {
-    const fullName = `${user.nom} ${user.prenom}`.toLowerCase();
+    const fullName = `${user.nom || ""} ${user.prenom || ""}`.toLowerCase();
     const query = search.toLowerCase();
 
     return (
@@ -411,20 +410,18 @@ function UserManagement() {
 
                 <div className="col-md-6">
                   <label className="form-label">Rôle *</label>
+
                   <select
                     name="role"
                     className="form-select"
                     value={form.role}
                     onChange={handleChange}
                     disabled={!!editingId}
+                    required
                   >
-                    {roles
-                      .filter((role) => role !== "Tous")
-                      .map((role) => (
-                        <option key={role} value={role}>
-                          {role}
-                        </option>
-                      ))}
+                    <option value="Etudiant">Etudiant</option>
+                    <option value="Enseignant">Enseignant</option>
+                    <option value="Tuteur">Tuteur</option>
                   </select>
                 </div>
 

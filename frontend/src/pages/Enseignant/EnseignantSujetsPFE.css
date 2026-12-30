@@ -1,0 +1,170 @@
+.enseignant-sujets-page {
+  padding: 10px;
+}
+
+.enseignant-sujets-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 15px;
+}
+
+.enseignant-sujets-header h2 {
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.enseignant-sujets-header p {
+  color: #64748b;
+  margin: 0;
+}
+
+.enseignant-sujets-count {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 25px;
+  width: fit-content;
+  min-width: 230px;
+}
+
+.enseignant-sujets-count > i {
+  font-size: 30px;
+  color: #2563eb;
+}
+
+.enseignant-sujets-count h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.enseignant-sujets-count span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.enseignant-sujet-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  height: 100%;
+  transition: 0.2s;
+}
+
+.enseignant-sujet-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.06);
+}
+
+.enseignant-sujet-card h5 {
+  color: #1e293b;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.sujet-description {
+  color: #64748b;
+  line-height: 1.6;
+  min-height: 45px;
+}
+
+.sujet-information {
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 15px 0;
+  margin: 15px 0;
+}
+
+.sujet-information p {
+  margin-bottom: 10px;
+  color: #475569;
+  font-size: 14px;
+}
+
+.sujet-information p:last-child {
+  margin-bottom: 0;
+}
+
+.sujet-information i {
+  color: #2563eb;
+  margin-right: 9px;
+}
+
+.sujet-information strong {
+  margin-right: 5px;
+}
+
+.sujet-competences > strong {
+  font-size: 14px;
+}
+
+.sujet-competences span {
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.sujet-status {
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sujet-status.available {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.sujet-status.proposed {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.sujet-status.assigned {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.sujet-status.archived {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.enseignant-sujets-empty {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.enseignant-sujets-empty i {
+  font-size: 45px;
+  color: #94a3b8;
+}
+
+.enseignant-sujets-empty h5 {
+  margin-top: 15px;
+}
+
+.enseignant-sujets-empty p {
+  color: #64748b;
+}
+
+@media (max-width: 576px) {
+  .enseignant-sujets-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

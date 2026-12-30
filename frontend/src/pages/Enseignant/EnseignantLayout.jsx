@@ -33,6 +33,16 @@ function EnseignantLayout() {
       path: "/enseignant/demandes",
       icon: "bi-envelope-paper",
     },
+    {
+      title: "Mes sujets PFE",
+      path: "/enseignant/sujets",
+      icon: "bi-journal-text",
+    },
+    {
+      title: "Documents des étudiants",
+      path: "/enseignant/documents",
+      icon: "bi-file-earmark-check",
+    },
   ];
 
   return (
