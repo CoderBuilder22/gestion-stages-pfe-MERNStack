@@ -10,6 +10,9 @@ import {
   uploadDocument,
   updateDocument,
   deleteDocument,
+  getDocumentsEnseignant,
+  updateDocumentStatutEnseignant,
+  getDocumentsTuteur,
 } from "../controllers/documentController.js";
 
 const router = express.Router();
@@ -63,5 +66,14 @@ router.put("/modifier-document/:id", updateDocument);
 router.delete("/supprimer-document/:id", deleteDocument);
 
 router.get("/:id", getDocumentById);
+
+router.get("/enseignant/:enseignantId", getDocumentsEnseignant);
+
+router.put(
+  "/enseignant/:enseignantId/:id/statut",
+  updateDocumentStatutEnseignant,
+);
+
+router.get("/tuteur/:tuteurId", getDocumentsTuteur);
 
 export default router;

@@ -12,10 +12,10 @@ import offreStageRoutes from "./routes/offreStageRoute.js";
 import sujetPFERoutes from "./routes/sujetPFERoute.js";
 import candidatureRoutes from "./routes/candidatureRoute.js";
 import soutenanceRoutes from "./routes/soutenanceRoute.js";
-import dossierStageRoutes from "./routes/dossierStageRoutes.js";
+import dossierStageRoutes from "./routes/dossierStageRoute.js";
 import documentRoutes from "./routes/documentRoute.js";
 import demandeEncadrementRoutes from "./routes/demandeEncadrementRoute.js";
-
+import evaluationRoutes from "./routes/evaluationRoute.js";
 dotenv.config();
 
 const app = express();
@@ -43,6 +43,7 @@ app.use("/api/soutenances", soutenanceRoutes);
 app.use("/api/dossiers", dossierStageRoutes);
 app.use("/api/documents", documentRoutes);
 app.use("/api/demandes-encadrement", demandeEncadrementRoutes);
+app.use("/api/evaluations", evaluationRoutes);
 
 app.get("/", (req, res) => {
   res.send("Backend is running successfully!");
