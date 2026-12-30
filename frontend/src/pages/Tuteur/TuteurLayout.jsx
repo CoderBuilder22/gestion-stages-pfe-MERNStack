@@ -4,7 +4,6 @@ import "./TuteurLayout.css";
 
 function TuteurLayout() {
   const navigate = useNavigate();
-
   const user = JSON.parse(localStorage.getItem("user") || "null");
 
   const handleLogout = async () => {
@@ -38,6 +37,11 @@ function TuteurLayout() {
       title: "Documents des étudiants",
       path: "/tuteur/documents",
       icon: "bi-folder2-open",
+    },
+    {
+      title: "Évaluations",
+      path: "/tuteur/evaluations",
+      icon: "bi-clipboard-check",
     },
   ];
 

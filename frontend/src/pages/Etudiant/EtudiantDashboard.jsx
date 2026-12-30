@@ -4,6 +4,7 @@ import {
   getSujetsEtudiant,
   getCandidaturesEtudiant,
   getDossierEtudiant,
+  getNoteFinaleEtudiant,
 } from "../../apis/etudiant";
 
 function EtudiantDashboard() {
@@ -14,17 +15,19 @@ function EtudiantDashboard() {
   const [sujets, setSujets] = useState([]);
   const [candidatures, setCandidatures] = useState([]);
   const [dossier, setDossier] = useState(null);
+  const [noteFinale, setNoteFinale] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const loadDashboard = async () => {
       try {
-        const [offresRes, sujetsRes, candidaturesRes, dossierRes] =
+        const [offresRes, sujetsRes, candidaturesRes, dossierRes, noteData] =
           await Promise.all([
             getOffresEtudiant(),
             getSujetsEtudiant(),
             getCandidaturesEtudiant(etudiantId),
             getDossierEtudiant(etudiantId),
+            getNoteFinaleEtudiant(etudiantId),
           ]);
 
         setOffres((offresRes.data || []).filter((o) => o.statut === "Publiee"));
@@ -35,6 +38,7 @@ function EtudiantDashboard() {
 
         setCandidatures(candidaturesRes.data || []);
         setDossier(dossierRes);
+        setNoteFinale(noteData?.note ?? null);
       } catch (error) {
         console.error("Erreur dashboard:", error);
       } finally {
@@ -65,11 +69,13 @@ function EtudiantDashboard() {
         <h2>
           Bienvenue {user?.prenom} {user?.nom}
         </h2>
+
         <p className="text-muted">
           Gérez vos stages et votre projet de fin d'études.
         </p>
       </div>
 
+      {/* Statistiques */}
       <div className="row g-4 mb-4">
         <div className="col-md-3">
           <div className="card shadow-sm border-0 p-3">
@@ -100,9 +106,10 @@ function EtudiantDashboard() {
         </div>
       </div>
 
-      <div className="row g-4">
+      {/* Candidatures et dossier */}
+      <div className="row g-4 mb-4">
         <div className="col-lg-7">
-          <div className="card shadow-sm border-0 p-4">
+          <div className="card shadow-sm border-0 p-4 h-100">
             <h5 className="mb-3">Mes dernières candidatures</h5>
 
             {candidatures.length === 0 ? (
@@ -160,7 +167,7 @@ function EtudiantDashboard() {
         </div>
 
         <div className="col-lg-5">
-          <div className="card shadow-sm border-0 p-4">
+          <div className="card shadow-sm border-0 p-4 h-100">
             <h5 className="mb-3">Mon dossier de stage</h5>
 
             {dossier ? (
@@ -178,6 +185,25 @@ function EtudiantDashboard() {
             ) : (
               <p className="text-muted">Aucun dossier de stage disponible.</p>
             )}
+          </div>
+        </div>
+      </div>
+
+      {/* Note finale */}
+      <div className="row g-4">
+        <div className="col-md-4">
+          <div className="card shadow-sm border-0 h-100">
+            <div className="card-body">
+              <h5 className="card-title">Note finale</h5>
+
+              {noteFinale !== null && noteFinale !== undefined ? (
+                <h2 className="text-success fw-bold">
+                  {Number(noteFinale).toFixed(2)} / 20
+                </h2>
+              ) : (
+                <p className="text-muted mb-0">Note non disponible</p>
+              )}
+            </div>
           </div>
         </div>
       </div>

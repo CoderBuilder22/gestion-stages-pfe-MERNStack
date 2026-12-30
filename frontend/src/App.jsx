@@ -4,6 +4,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 
 import Login from "./pages/Auth/Login";
+import EvaluationJury from "./pages/Shared/EvaluationJury";
 
 // ADMIN
 import AdminDashboard from "./pages/Admin/AdminDashboard";
@@ -125,6 +126,7 @@ function App() {
             <Route path="offres" element={<TuteurOffres />} />
             <Route path="candidatures" element={<TuteurCandidatures />} />
             <Route path="documents" element={<TuteurDocuments />} />
+            <Route path="evaluations" element={<EvaluationJury />} />
           </Route>
         </Route>
 
@@ -161,6 +163,8 @@ function App() {
             <Route path="sujets" element={<EnseignantSujetsPFE />} />
 
             <Route path="documents" element={<EnseignantDocuments />} />
+
+            <Route path="evaluations" element={<EvaluationJury />} />
           </Route>
         </Route>
 

@@ -48,3 +48,12 @@ export const getDossierEtudiant = async (etudiantId) => {
             dossier.etudiant === etudiantId
     ) || null;
 };
+
+
+export const getNoteFinaleEtudiant = async (etudiantId) => {
+  const response = await api.get(
+    `/evaluations/etudiant/${etudiantId}/note`
+  );
+
+  return response.data;
+};

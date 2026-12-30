@@ -43,6 +43,11 @@ function EnseignantLayout() {
       path: "/enseignant/documents",
       icon: "bi-file-earmark-check",
     },
+    {
+      title: "Évaluations",
+      path: "/enseignant/evaluations",
+      icon: "bi-clipboard-check",
+    },
   ];
 
   return (
