@@ -225,4 +225,35 @@ const saveEvaluation = async (req, res) => {
   }
 };
 
-export { getEvaluationsByEvaluateur, saveEvaluation };
+
+const getNoteFinaleEtudiant = async (req, res) => {
+  try {
+    const { etudiantId } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(etudiantId)) {
+      return res.status(400).json({
+        message: "ID étudiant invalide.",
+      });
+    }
+
+    const etudiant =
+      await Etudiant.findById(etudiantId).select("nom prenom note");
+
+    if (!etudiant) {
+      return res.status(404).json({
+        message: "Étudiant introuvable.",
+      });
+    }
+
+    return res.status(200).json({
+      note: etudiant.note,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Erreur lors de la récupération de la note finale.",
+      error: error.message,
+    });
+  }
+};
+
+export { getEvaluationsByEvaluateur, saveEvaluation , getNoteFinaleEtudiant };
